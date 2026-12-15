@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aichuangxing.top/sitemap.xml
