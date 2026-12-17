@@ -1,0 +1,56 @@
+name: restore-panel
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore index from 2cd0c55 and sync latest copy
+        run: |
+          git checkout 2cd0c55073d4658a40611ed293ff0ca32950f5fb -- index.html
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          assert s.startswith('<!doctype html>') and len(s) > 40000, len(s)
+          reps = [
+            ('约790种', '1922种', 1),
+            ('790种', '1922种', 0),
+            ('296种', '338种', 1),
+            ('约1086种', '2260种', 1),
+            ('1086种', '2260种', 0),
+            ('12月16日晚核对', '12月17日核对', 0),
+            ('12月16日', '12月17日', 1),
+            ('2026年12月16日更新', '2026年12月17日更新', 0),
+            ('"dateModified":"2026-12-16"', '"dateModified":"2026-12-17"', 0),
+            ('ChatGPT Plus ¥4.30起｜Gemini/Claude/Grok会员比价', 'ChatGPT ¥4.30起｜Gemini ¥17.25起｜Claude ¥1.99起｜Grok ¥80', 0),
+            ('ChatGPT Plus ¥4.30起、Gemini拼车续费¥25起、Claude Pro直充¥154.00起', 'ChatGPT Plus ¥4.30起、Gemini ¥17.25起、Claude ¥1.99起、Claude Pro直充¥154.00起', 0),
+            ('ChatGPT Plus成品¥4.30起、Gemini拼车续费¥25起、Claude Pro直充¥154.00起', 'ChatGPT Plus成品¥4.30起、Gemini ¥17.25起、Claude ¥1.99起、Claude Pro直充¥154.00起', 0),
+            ('拼车月卡暂时缺货，续费¥25起，成品号适合不想折腾的人。', '链动店¥17.25起，Pro 3个月自助充值¥18.7，16688店拼车续费¥25起，成品号适合不想折腾的人。', 1),
+            ('先花一块多体验，觉得好用再上Pro直充。', '链动店¥1.99起先体验，觉得好用再上Pro直充¥154。', 1),
+            ('品类最全，还有满减券', '品类最全，Gemini ¥17.25起、Claude ¥1.99起，还有满减券', 1),
+            ('Grok月卡¥80起', 'Grok月卡¥80起｜Gemini ¥17.25起｜Claude ¥1.99起', 0),
+          ]
+          for old, new, required in reps:
+              n = s.count(old)
+              print(n, old, '->', new)
+              assert n > 0 or not required, old
+              s = s.replace(old, new)
+          for bad in ['790种', '296种', '1086种', '12月16日']:
+              assert bad not in s, bad
+          for good in ['1922种', '338种', '2260种', 'Gemini ¥17.25起', 'Claude ¥1.99起', '12月17日']:
+              assert good in s, good
+          p.write_text(s, encoding='utf-8')
+          print('final bytes', len(s.encode('utf-8')))
+          PY
+          git diff --stat 2cd0c55073d4658a40611ed293ff0ca32950f5fb -- index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git commit -m '恢复重写前面板：以2cd0c55版式为准，仅同步12月17日价格与种数文案'
+          git push
