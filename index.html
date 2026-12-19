@@ -184,6 +184,240 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.1
  .hero{padding-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero .lead,.hero .stats,.hero .stores-top,.trust,h1 .hl::after,.hero::after{animation:none!important}}
+
+/* ===== v5 compact product cards: smaller specs, less scrolling ===== */
+.sec{padding:34px 0 4px}
+.sec-head{padding-top:12px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px)}
+.sec-sub{font-size:13px;margin:6px 0 14px}
+.grid{grid-template-columns:repeat(5,1fr);gap:10px}
+.card{padding:12px;border-radius:14px}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,19,14,.09)}
+.tag{font-size:9.5px;letter-spacing:.1em;padding:2px 7px;margin-bottom:7px}
+.card .tag{gap:4px}
+.card .tag::before{width:5px;height:5px}
+.card h3{font-size:14px;line-height:1.35;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{font-size:11.5px;line-height:1.5;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{padding-top:8px;padding-right:90px;min-height:42px;align-items:center}
+.price b{font-size:21px}
+.price span{font-size:10.5px}
+.card .go{position:absolute;right:12px;bottom:12px;margin:0;padding:7px 11px;font-size:12px;min-height:34px;white-space:nowrap}
+.ticker{margin:22px 0 0;padding:14px 18px;font-size:13.5px}
+.cats{margin-top:18px;padding-top:9px;padding-bottom:9px}
+.chip{font-size:11.5px;padding:5px 12px}
+.searchbar{margin:16px 0 2px}
+.searchbar input{font-size:14px;padding:10px 17px}
+.steps{gap:10px}
+.step{padding:14px 4px 4px}
+.step h3{font-size:16px;margin-bottom:5px}
+.step p{font-size:13px;line-height:1.65}
+.note{margin-top:18px;font-size:13.5px}
+.coupon{margin-top:16px;padding:14px 18px;font-size:13.5px}
+.store{padding:20px}
+.store h3{font-size:23px;margin-bottom:7px}
+.store p{font-size:13.5px;line-height:1.7;margin-bottom:14px}
+footer{margin-top:48px;padding:28px 0 38px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){
+ .sec{padding:18px 0 2px}
+ .sec-head{padding-top:10px}
+ .sec-head h2{font-size:24px}
+ .count{font-size:9.5px;letter-spacing:.12em}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}
+ .card{padding:10px;border-radius:13px}
+ .tag{font-size:9px;letter-spacing:.06em;padding:2px 6px;margin-bottom:6px}
+ .card h3{font-size:13px;line-height:1.35;margin-bottom:3px}
+ .card p{font-size:11px;line-height:1.45;margin-bottom:6px;-webkit-line-clamp:1}
+ .price{padding-top:7px;padding-right:86px;min-height:43px}
+ .price b{font-size:18px}
+ .price span{font-size:10px}
+ .card .go{right:10px;bottom:10px;padding:7px 9px;font-size:11.5px;min-height:36px}
+ .ticker{margin-top:16px;padding:12px 14px;font-size:12.5px}
+ .cats{padding-top:8px;padding-bottom:8px}
+ .chip{font-size:11px;padding:5px 11px}
+ .searchbar{margin:12px 0 0}
+ .searchbar input{font-size:13.5px;padding:9px 15px}
+ .steps{grid-template-columns:1fr;gap:6px}
+ .step{padding:11px 2px 2px}
+ .store{padding:16px}
+ footer{margin-top:36px}
+}
+
+/* ===== v6 extra-compact cards: phone 3 cols, desktop 6 cols ===== */
+.sec{padding:24px 0 2px}
+.sec-head{padding-top:10px}
+.sec-head h2{font-size:clamp(22px,3vw,32px)}
+.sec-sub{font-size:12.5px;margin:5px 0 10px}
+.grid{grid-template-columns:repeat(6,1fr);gap:8px}
+.card{padding:10px;border-radius:12px}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(22,19,14,.09)}
+.tag{font-size:9px;letter-spacing:.08em;padding:1px 6px;margin-bottom:5px}
+.card .tag{gap:4px}
+.card .tag::before{width:5px;height:5px}
+.card h3{font-size:13px;line-height:1.35;margin:0 0 2px;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{font-size:11px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.price{padding-top:7px;padding-right:82px;min-height:38px;align-items:center;margin-top:auto}
+.price b{font-size:19px}
+.price span{font-size:10px}
+.card .go{right:10px;bottom:10px;padding:6px 10px;font-size:11.5px;min-height:32px}
+.ticker{margin:18px 0 0;padding:12px 16px;font-size:13px}
+.cats{margin-top:14px;padding-top:8px;padding-bottom:8px}
+.chip{font-size:11px;padding:4px 11px}
+.searchbar{margin:12px 0 0}
+.searchbar input{font-size:13.5px;padding:9px 16px}
+.steps{gap:8px}
+.step{padding:12px 4px 2px}
+.step h3{font-size:15px;margin-bottom:4px}
+.step p{font-size:12.5px;line-height:1.6}
+.note{margin-top:14px;font-size:13px}
+.coupon{margin-top:12px;padding:12px 16px;font-size:13px}
+.store{padding:16px}
+.store h3{font-size:21px;margin-bottom:6px}
+.store p{font-size:13px;line-height:1.65;margin-bottom:12px}
+footer{margin-top:36px;padding:24px 0 32px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:760px){
+ .hero{padding-top:16px;padding-bottom:12px}
+ .kicker{margin-bottom:10px}
+ h1{font-size:34px;margin-bottom:10px}
+ .lead{margin-bottom:10px}
+ .stats{margin-bottom:10px}
+ .stats span{padding:8px 6px 7px 0}
+ .stats b{font-size:17px}
+ .stores-top{margin-bottom:8px}
+ .store-top{padding:11px 12px}
+ .trust{padding-top:7px}
+ .sec{padding:14px 0 2px}
+ .sec-head{padding-top:8px}
+ .sec-head h2{font-size:20px}
+ .count{font-size:9px;letter-spacing:.1em}
+ .grid{grid-template-columns:repeat(3,1fr);gap:6px}
+ .card{padding:8px;border-radius:10px}
+ .tag{font-size:8.5px;letter-spacing:.04em;padding:0;border:0;margin-bottom:3px;background:transparent}
+ .card .tag{gap:3px}
+ .card .tag::before{width:4px;height:4px}
+ .card h3{font-size:12px;line-height:1.3;margin-bottom:2px;min-height:2.6em}
+ .card p{font-size:11px;line-height:1.4;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+ .price{padding-top:6px;padding-right:0;min-height:0}
+ .price b{font-size:16px}
+ .price span{font-size:9.5px}
+ .card .go{position:static;width:100%;margin-top:6px;padding:0 4px;font-size:11px;min-height:32px;height:32px;display:flex;align-items:center;justify-content:center}
+ .ticker{margin-top:12px;padding:10px 12px;font-size:12px}
+ .cats{padding-top:7px;padding-bottom:7px}
+ .chip{font-size:10.5px;padding:4px 10px}
+ .searchbar{margin:10px 0 0}
+ .searchbar input{font-size:13px;padding:8px 14px}
+ .steps{grid-template-columns:1fr;gap:4px}
+ .step{padding:9px 2px 2px}
+ .store{padding:14px}
+ footer{margin-top:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* ===== v7 desktop density: fill the width, phone untouched ===== */
+@media(min-width:1024px){
+ .wrap{max-width:min(1400px,100vw);padding:0 18px}
+ .hero{padding:34px calc(50vw - 50% + 18px) 26px}
+ .kicker{margin-bottom:14px}
+ h1{font-size:clamp(76px,7.4vw,112px);margin-bottom:14px;max-width:none}
+ .lead{margin-bottom:20px;font-size:17px;max-width:46em}
+ .stats{margin-bottom:16px}
+ .stats span{padding:12px 16px 11px 0}
+ .stats b{font-size:36px}
+ .stores-top{gap:12px;margin-bottom:14px}
+ .store-top{padding:16px 20px}
+ .store-top span{line-height:1.65}
+ .store-top em{margin-top:10px}
+ .trust{padding-top:10px;gap:8px 28px}
+ .sec{padding:20px 0 2px}
+ .sec-head{padding-top:10px}
+ .sec-head h2{font-size:32px}
+ .sec-sub{margin:4px 0 10px}
+ .grid{grid-template-columns:repeat(7,1fr);gap:8px}
+ .ticker{margin-top:14px}
+ .cats{margin-top:12px;padding-left:calc(50vw - 50% + 18px);padding-right:calc(50vw - 50% + 18px)}
+ .searchbar{margin-top:10px}
+ .searchbar input{max-width:760px}
+ .steps{grid-template-columns:repeat(4,1fr);gap:12px}
+ .note{max-width:78em}
+ .stores{gap:12px}
+ footer{margin-top:32px}
+}
+@media(min-width:1600px){
+ .grid{grid-template-columns:repeat(8,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* ===== v8 store cards: fill the right side with a real price list ===== */
+.store-top{display:grid;grid-template-columns:minmax(185px,.82fr) 1.18fr;gap:20px;align-items:stretch}
+.store-main{display:flex;flex-direction:column;align-items:flex-start}
+.store-main em{margin-top:auto}
+.store-prices{border-left:1px dashed var(--line);padding-left:20px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.store-prices .sp-head{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.store-prices .sp-head b{font-weight:650}
+.store-top.a .sp-head b{color:var(--blu)}.store-top.b .sp-head b{color:var(--org)}
+.sp-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6.5px 0;border-bottom:1px dotted var(--line);font-size:13px;color:var(--mut);white-space:nowrap}
+.sp-row:last-child{border-bottom:0;padding-bottom:1px}
+.sp-row b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sp-row b i{font-style:normal;font-size:11px;font-weight:500;color:var(--mut);margin-left:2px}
+.store-top.a .sp-row b{color:var(--blu)}.store-top.b .sp-row b{color:var(--org)}
+.sp-foot{font-size:11px;color:var(--mut);padding-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.sp-foot b{color:var(--ink);font-weight:600}
+@media(max-width:760px){
+ .store-top{grid-template-columns:1fr;gap:8px}
+ .store-prices{border-left:0;border-top:1px dashed var(--line);padding:7px 0 0}
+ .store-prices .sp-head{display:none}
+ .sp-list{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ .sp-row{flex-direction:column;align-items:flex-start;gap:0;font-size:10.5px;padding:3.5px 0;white-space:normal;line-height:1.35}
+ .sp-row span{min-width:0}
+ .sp-row b{font-size:12.5px}
+ .sp-foot{display:none}
+ .store-main em{margin-top:8px}
+}
+/* ===== v8 alignment pass: centre the hero and section text, align the rest ===== */
+.hero{text-align:center}
+.kicker{justify-content:center}
+.hero h1{margin-left:auto;margin-right:auto;text-align:center}
+.lead{margin-left:auto;margin-right:auto;text-align:center}
+.stats span{text-align:center;padding-left:8px;padding-right:8px}
+.stats span:last-child{justify-content:center;text-align:center}
+.trust{justify-content:center;text-align:center}
+.store-top{text-align:left}
+.store-main span{text-align:left}
+.sec-head{flex-direction:column;align-items:center;text-align:center;gap:4px}
+.sec-sub{text-align:center;margin-left:auto;margin-right:auto}
+.ticker{text-align:center}
+.cats .wrap{justify-content:center}
+.searchbar{justify-content:center;max-width:920px;margin-left:auto;margin-right:auto}
+@media(min-width:1024px){.steps{grid-template-columns:repeat(3,1fr)}}
+.searchbar input{text-align:center}
+.note,.coupon{text-align:center;margin-left:auto;margin-right:auto}
+.store{text-align:center}
+.store .go{margin-left:auto;margin-right:auto}
+footer{text-align:center}
+footer details{text-align:left;max-width:72em;margin-left:auto;margin-right:auto}
+@media(max-width:760px){
+ .cats .wrap{justify-content:flex-start}
+ .trust{justify-content:flex-start;text-align:left}
+ .searchbar input{text-align:left}
+ .store-main span{font-size:11px;word-break:break-word}
+ .stats span{letter-spacing:0;padding-left:2px;padding-right:2px}
+ .hero{padding-top:12px;padding-bottom:18px}
+ .kicker{margin-bottom:8px}
+ .hero h1{font-size:31px;line-height:1.08;margin-bottom:8px}
+ .lead{font-size:12.5px;line-height:1.55;margin-bottom:10px}
+ .stats{margin-bottom:10px}
+ .stats span{padding-top:7px;padding-bottom:6px}
+ .stats b{font-size:17px}
+ .stores-top{gap:8px;margin-bottom:8px}
+ .store-top{padding:10px 11px;gap:6px}
+ .store-top strong{font-size:15px;margin-bottom:4px}
+ .store-main span{font-size:10.5px;line-height:1.5}
+ .store-main em{margin-top:6px;padding:5px 10px;font-size:11.5px}
+ .store-prices{padding-top:5px}
+ .sp-row{padding:2.5px 0}
+ .trust{padding-top:6px;font-size:10.5px}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="/">AI<b>创星</b></a><nav>
 <a href="#deal">热门低价</a><a href="#chatgpt">ChatGPT</a><a href="#gemini">Gemini</a><a href="#grok">Grok</a><a href="#claude">Claude</a><a href="#muse">Muse</a><a href="#stores">进店比价</a>
@@ -192,18 +426,18 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.1
 <section class="hero">
 <p class="kicker">Price Index · 12月20日已核对 · 代理1122</p>
 <h1>AI会员别急着拍，<br>先在这页<span class="hl">比完价</span>。</h1>
-<p class="lead">ChatGPT、Gemini、Grok、Claude、Muse 两店聚合多家货源，选择多、可比价。</p>
+<p class="lead">ChatGPT、Gemini、Grok、Claude、Muse 两店精选好物，选择多、可比价。</p>
 <div class="stats"><span><b class="o">¥0.06</b>起 Muse助力</span><span><b>¥8.06</b>起 Plus成品</span><span><b>¥17.83</b>起 Gemini 12个月</span><span><b>¥37.31</b>起 Gemini Pro成品</span><span>自动发货 · 两店比价</span></div>
 <div class="stores-top">
-<a class="store-top a" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>16688店</strong><span>低价款多 · Plus ¥8.06起<br>满30减2<br>券码 AICHUANGXING30</span><em>领券比价，进店 →</em></a>
-<a class="store-top b" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-2 7 2M5 7l-2.5 6a3.6 3.6 0 0 0 5 0L5 7zm14 0l-2.5 6a3.6 3.6 0 0 0 5 0L19 7zM8 21h8"/></svg>链动店</strong><span>品类最全<br>满5减0.5 / 满11.5减1<br>券码 5766661123</span><em>领券比价，进店 →</em></a>
+<a class="store-top a" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><div class="store-main"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>16688店</strong><span>低价款多 · 先逛这家<br>满30减2 · 满200减10<br>券码 AICHUANGXING30</span><em>领券比价，进店 →</em></div><div class="store-prices"><div class="sp-head"><span>本店低价</span><b>12月20日核对</b></div><div class="sp-list"><div class="sp-row"><span>ChatGPT Plus成品</span><b>¥8.06<i>起</i></b></div><div class="sp-row"><span>Gemini Pro成品</span><b>¥37.31<i>起</i></b></div><div class="sp-row"><span>Claude普号</span><b>¥1.99<i>起</i></b></div><div class="sp-row"><span>Muse助力</span><b>¥0.06<i>起</i></b></div></div><div class="sp-foot"><span><b>自动发货</b></span><span><b>领券下单</b></span><span>代理 <b>1122</b></span></div></div></a>
+<a class="store-top b" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><div class="store-main"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-2 7 2M5 7l-2.5 6a3.6 3.6 0 0 0 5 0L5 7zm14 0l-2.5 6a3.6 3.6 0 0 0 5 0L19 7zM8 21h8"/></svg>链动店</strong><span>品类最全 · 找不到看这边<br>满5减0.5 / 满11.5减1<br>券码 5766661123</span><em>领券比价，进店 →</em></div><div class="store-prices"><div class="sp-head"><span>本店低价</span><b>12月20日核对</b></div><div class="sp-list"><div class="sp-row"><span>Gemini 12个月</span><b>¥17.83<i>起</i></b></div><div class="sp-row"><span>PIX Plus成品</span><b>¥4.82<i>起</i></b></div><div class="sp-row"><span>Plus日抛成品</span><b>¥10.30<i>起</i></b></div><div class="sp-row"><span>Muse成品号</span><b>¥0.84<i>起</i></b></div></div><div class="sp-foot"><span><b>自动发货</b></span><span><b>领券下单</b></span><span>代理 <b>1122</b></span></div></div></a>
 </div>
 <div class="trust"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><b>自动发货</b> 拍完即发</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-2 7 2M5 7l-2.5 6a3.6 3.6 0 0 0 5 0L5 7zm14 0l-2.5 6a3.6 3.6 0 0 0 5 0L19 7zM8 21h8"/></svg><b>两店比价</b> 同款比完再拍</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z"/><path d="M13 6v2m0 3v2m0 3v2"/></svg><b>双店优惠券</b> 券码在卡片上</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><b>质保写清</b> 拍前看天数</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.5c1.4.7 2.3 2.2 2.7 4.5"/></svg><b>代理1122</b> 可开通分销</span></div>
 </section>
 <section id="deal" class="sec"><div class="sec-head"><h2>热门低价</h2><span class="count">先看这几款</span></div><p class="sec-sub">问得最多、价格最能打的，先比完再拍。 价格12月20日核对，以店铺实时为准。</p><div class="grid"><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Muse助力10亿Token</h3><p>全场最低，先体验</p><div class="price"><b>¥0.06</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus半价资格号</h3><p>半价资格，非成品</p><div class="price"><b>¥1.10</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Muse成品号</h3><p>成品直接用</p><div class="price"><b>¥0.84</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>CapCut Pro 7天</h3><p>剪视频临时开一周</p><div class="price"><b>¥2.88</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>PIX Plus成品号</h3><p>PIX渠道充自己号</p><div class="price"><b>¥4.82</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus日抛成品</h3><p>已接码，活动价</p><div class="price"><b>¥10.30</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Team过夜车位</h3><p>临期车位，拼着用</p><div class="price"><b>¥19.50</b><span>起</span></div><span class="go">领券下单</span></a></div></section>
 <p class="ticker"><b>价格快讯（12月20日）</b> ChatGPT Plus成品¥8.06起 · Gemini 12个月¥17.83起 · Gemini Pro成品¥37.31起 · Grok月卡¥80起 · Claude普号¥1.99起 · Muse¥0.06起。价格与库存以店铺前台实时为准。</p>
 <div class="cats" id="cats"><div class="wrap" style="padding:0"><a class="chip" href="#deal">热门低价</a><a class="chip" href="#chatgpt">ChatGPT</a><a class="chip" href="#gemini">Gemini</a><a class="chip" href="#grok">Grok</a><a class="chip" href="#claude">Claude</a><a class="chip" href="#muse">Muse</a><a class="chip" href="#team">Team / Codex</a><a class="chip" href="#tools">邮箱 / CapCut / API</a><a class="chip" href="#stores">两店入口</a></div></div>
-<div class="searchbar"><input id="q" type="search" placeholder="搜商品：Gemini / Plus / Muse / CapCut…" aria-label="搜索商品"><span id="qn">两店聚合商品，点卡片进店下单</span></div>
+<div class="searchbar"><input id="q" type="search" placeholder="搜商品：Gemini / Plus / Muse / CapCut…" aria-label="搜索商品"><span id="qn">两店精选商品，点卡片进店下单</span></div>
 <section id="chatgpt" class="sec"><div class="sec-head"><h2>ChatGPT</h2><span class="count">成品 / 日抛 / 直充</span></div><p class="sec-sub">成品便宜、直充稳，按质保选。 价格12月20日核对，以店铺实时为准。</p><div class="grid"><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Plus独享成品号</h3><p>16688店有货¥8.06起，30天成品号，以店铺前台为准。</p><div class="price"><b>¥8.06</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>PIX Plus成品号</h3><p>PIX渠道充自己号</p><div class="price"><b>¥4.82</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus半价资格号</h3><p>半价资格，非成品</p><div class="price"><b>¥1.10</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus日抛成品</h3><p>已接码带2FA</p><div class="price"><b>¥10.30</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Plus双质保15天</h3><p>质保15天更耐用</p><div class="price"><b>¥39.85</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus成品进阶款</h3><p>拍前看质保</p><div class="price"><b>¥45.00</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus成品质保款</h3><p>质保款成品</p><div class="price"><b>¥54.60</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Plus成品高配款</h3><p>高配成品号</p><div class="price"><b>¥67.50</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>ChatGPT GO代充</h3><p>GO档代充</p><div class="price"><b>¥48.75</b><span>起</span></div><span class="go">领券下单</span></a></div></section>
 <section id="gemini" class="sec"><div class="sec-head"><h2>Gemini</h2><span class="count">拼车 / 代充 / 成品</span></div><p class="sec-sub">链动店¥17.83起，16688店拼车续费¥25起，代充充自己号更稳。 价格12月20日核对，以店铺实时为准。</p><div class="grid"><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Gemini拼车续费</h3><p>在车上直接续</p><div class="price"><b>¥25.00</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Gemini Pro CDK 3个月</h3><p>CDK兑换自己号</p><div class="price"><b>¥31.25</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Gemini 12个月</h3><p>链动店12个月¥17.83起，以店铺前台为准。</p><div class="price"><b>¥17.83</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Gemini Pro成品号</h3><p>16688店Gemini Pro成品¥37.31起，以店铺前台为准。</p><div class="price"><b>¥37.31</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Gemini Pro成品3个月</h3><p>成品号拿来就用</p><div class="price"><b>¥61.25</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Gemini Pro代充</h3><p>充自己号，链动实测</p><div class="price"><b>¥131.25</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Gemini代充质保款</h3><p>带质保的代充</p><div class="price"><b>¥146.90</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Gemini代充进阶款</h3><p>拍前看质保时长</p><div class="price"><b>¥149.50</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Gemini Plus代充</h3><p>Plus档代充起价</p><div class="price"><b>¥45.00</b><span>起</span></div><span class="go">领券下单</span></a></div></section>
 <section id="grok" class="sec"><div class="sec-head"><h2>Grok</h2><span class="count">月卡 / 周抛 / API</span></div><p class="sec-sub">月卡两店比价，短抛先体验，质保售后时间长。 价格12月20日核对，以店铺实时为准。</p><div class="grid"><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Grok Plus官方充值</h3><p>官方渠道起价</p><div class="price"><b>¥80.00</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://www.16688.com.cn/shop/S229772" target="_blank" rel="noopener"><span class="tag">16688店</span><h3>Grok Plus月卡</h3><p>一个月拿来就用</p><div class="price"><b>¥80.00</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>XAI Plus月卡</h3><p>链动月卡，16688店¥80起</p><div class="price"><b>¥84.50</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Grok月卡代充</h3><p>代充到自己号</p><div class="price"><b>¥79.69</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Grok月抛成品</h3><p>月抛成品号</p><div class="price"><b>¥75.92</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Grok 10天体验</h3><p>短时长先试</p><div class="price"><b>¥55.25</b><span>起</span></div><span class="go">领券下单</span></a><a class="card" href="https://wzyp.cn/shop/DW68ZEA2" target="_blank" rel="noopener"><span class="tag ld">链动店</span><h3>Grok API 100刀额度</h3><p>API额度，可接Cursor</p><div class="price"><b>¥10.40</b><span>起</span></div><span class="go">领券下单</span></a></div></section>
@@ -241,14 +475,14 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.1
 <details><summary>🛡 报价为采集快照，不代表商家担保 · 查看完整免责声明与服务边界</summary>
 <p>1. 信息展示与比价参考：AI创星（aichuangxing.top）为 AI 会员价格信息展示与比价参考站；本网站报价与库存为采集快照，不代表商家担保，也不构成购买要约，商品价格、库存与规格请以链动 / 16688 店内实时页面为准。</p>
 <p>2. 不直接收款、不参与交易：本网站不直接收款，不参与交易撮合与资金托管；下单、付款与交付均在链动 / 16688 平台内完成，并按该平台规则执行。</p>
-<p>3. 第三方货源风险提示：第三方货源商品可能存在掉订阅、封号、充值撤回等风险，下单前请核对质保时长与商品规格；交易风险由买卖双方按平台规则承担。</p>
+<p>3. 商品风险提示：会员类商品可能存在掉订阅、封号、充值撤回等风险，下单前请核对质保时长与商品规格；交易风险由买卖双方按平台规则承担。</p>
 </details>
 </div></footer>
 <script>
 document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase(),n=0;
 document.querySelectorAll('main .sec').forEach(function(sec){var any=false;sec.querySelectorAll('.card').forEach(function(c){var ok=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=ok?'':'none';if(ok){any=true;n++;}});
 if(sec.querySelector('.card'))sec.style.display=any?'':'none';});
-document.getElementById('qn').textContent=v?('找到 '+n+' 件'):'两店聚合商品，点卡片进店下单';});
+document.getElementById('qn').textContent=v?('找到 '+n+' 件'):'两店精选商品，点卡片进店下单';});
 </script>
 
 <script>
@@ -263,10 +497,6 @@ document.getElementById('qn').textContent=v?('找到 '+n+' 件'):'两店聚合�
 
 <script>
 (function(){
- var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    requestAnimationFrame(tick);
-  });
- }
  document.querySelectorAll('.coupon code').forEach(function(c){
   c.title='点一下复制券码';
   c.addEventListener('click',function(){
