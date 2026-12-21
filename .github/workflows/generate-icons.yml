@@ -11,10 +11,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-          convert "0D915813-E161-46BB-A1FD-B4D515ABDC69-photo-3271BEDA-F685-4429-B6C7-873FD4822517.jpg" -gravity center -crop 64%x64%+0+0 +repage -background "#07142e" -flatten -resize 192x192^ -gravity center -extent 192x192 icon-192.png
-          convert "0D915813-E161-46BB-A1FD-B4D515ABDC69-photo-3271BEDA-F685-4429-B6C7-873FD4822517.jpg" -gravity center -crop 64%x64%+0+0 +repage -background "#07142e" -flatten -resize 512x512^ -gravity center -extent 512x512 icon-512.png
+          convert "0D915813-E161-46BB-A1FD-B4D515ABDC69-photo-3271BEDA-F685-4429-B6C7-873FD4822517.jpg" -gravity center -crop 64%x64%+0+0 +repage -background '#07142e' -flatten -resize 192x192^ -gravity center -extent 192x192 icon-192.png
+          convert "0D915813-E161-46BB-A1FD-B4D515ABDC69-photo-3271BEDA-F685-4429-B6C7-873FD4822517.jpg" -gravity center -crop 64%x64%+0+0 +repage -background '#07142e' -flatten -resize 512x512^ -gravity center -extent 512x512 icon-512.png
+          convert "0D915813-E161-46BB-A1FD-B4D515ABDC69-photo-3271BEDA-F685-4429-B6C7-873FD4822517.jpg" -gravity center -crop 64%x64%+0+0 +repage -background '#07142e' -flatten -resize 180x180^ -gravity center -extent 180x180 apple-touch-icon.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          convert "0D915813-E161-46BB-A1FD-B4D515ABDC69-photo-3271BEDA-F685-4429-B6C7-873FD4822517.jpg" -gravity center -crop 64%x64%+0+0 +repage -background "#07142e" -flatten -resize 180x180^ -gravity center -extent 180x180 apple-touch-icon.png           git add icon-192.png icon-512.png apple-touch-icon.png
-          git add icon-192.png icon-512.png apple-touch-icon.png && git commit -m "重新生成AI创星无白边图标" || exit 0
+          git add icon-192.png icon-512.png apple-touch-icon.png
+          git commit -m "重新生成AI创星无白边图标" || exit 0
           git push
