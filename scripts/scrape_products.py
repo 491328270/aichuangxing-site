@@ -121,7 +121,7 @@ def chain_browser():
     import random
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True, args=['--no-sandbox', '--disable-blink-features=AutomationControlled'])
+            browser = pw.chromium.launch(headless=False, args=['--no-sandbox', '--disable-blink-features=AutomationControlled'])
             ctx = browser.new_context(user_agent=UA, locale='zh-CN', viewport={'width': 1280, 'height': 900})
             page = ctx.new_page()
             page.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
@@ -147,13 +147,13 @@ def chain_browser():
                     page.wait_for_timeout(2000)
                     continue
                 sx, sy = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
-                dist = box.get('track', 320) - box['width'] + 30
+                dist = box.get('track', 320) - box['width'] + 70
                 page.mouse.move(sx, sy)
                 page.wait_for_timeout(random.randint(300, 700))
                 page.mouse.down()
                 page.wait_for_timeout(random.randint(200, 500))
-                for i in range(1, 29):
-                    t = i / 28
+                for i in range(1, 61):
+                    t = i / 60
                     ease = t * t * (3 - 2 * t)
                     page.mouse.move(sx + dist * ease + random.uniform(-1.5, 1.5), sy + random.uniform(-2, 2))
                     page.wait_for_timeout(random.randint(25, 90) if i not in (9, 18) else random.randint(250, 450))
