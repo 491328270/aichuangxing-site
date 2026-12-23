@@ -9,7 +9,7 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 NAME_KEYS = ['name','title','goods_name','goodsName','product_name','goods_title','product_title']
 ID_KEYS = ['goods_key','goods_no','goodsNo','key','no','goods_id','id','goodsId']
 PRICE_KEYS = ['price','sale_price','sell_price','amount','money','goods_price','min_price','lowest_price']
-STOCK_KEYS = ['stock','stock_num','stock_count','inventory','goods_stock','remain_stock','remain','quantity','num','count']
+STOCK_KEYS = ['stock','stock_num','stock_count','inventory','goods_stock','remain_stock','stock_quantity']
 OFF_KEYS = ['is_on_sale','on_sale','is_sale','is_sell','sale_status','status','state']
 URL_RE = re.compile(r'^https://(wzyp\.cn/item/[A-Za-z0-9_-]+|www\.16688\.com\.cn/goods/[A-Za-z0-9_-]+)')
 
@@ -120,15 +120,15 @@ def fetch_shop(url, payload_fn, referer, shop, item_tpl, max_page=60):
         time.sleep(0.3)
     return out
 
-def walk_pm(o, out, seen):
+def walk_pm(o, out, seen, name='', price=None):
     if isinstance(o, dict):
-        url = ''
+        name = str(pick(o, ['display_name','group_name']+NAME_KEYS) or name).strip(); price = pick(o, PRICE_KEYS+['price_cny','min_price_cny']) or price; url = ''
         for v in o.values():
             if isinstance(v, str) and URL_RE.match(v):
                 url = v; break
         if url and not sold_out(o):
-            name = str(pick(o, NAME_KEYS+['display_name','group_name'])).strip()
-            price = pick(o, PRICE_KEYS+['price_cny','min_price_cny'])
+            name = name
+            price = price
             try:
                 price = round(float(price), 2)
             except Exception:
@@ -138,10 +138,10 @@ def walk_pm(o, out, seen):
                 seen.add(url)
                 out.append([name, price, url, shop])
         for v in o.values():
-            walk_pm(v, out, seen)
+            walk_pm(v, out, seen, name, price)
     elif isinstance(o, list):
         for x in o:
-            walk_pm(x, out, seen)
+            walk_pm(x, out, seen, name, price)
 
 def fetch_pm():
     out, seen = [], set()
