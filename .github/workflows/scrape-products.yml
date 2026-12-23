@@ -11,22 +11,18 @@ permissions:
   contents: write
 concurrency:
   group: scrape-products
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   scrape:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 安装 Playwright Chromium
-        run: |
-          pip install playwright
-          playwright install --with-deps chromium
-      - name: 抓两店全量商品生成 products.json
-        run: xvfb-run -a python scripts/scrape_products.py
+      - name: 抓两店有货商品生成 products.json
+        run: python scripts/scrape_products.py
       - name: 提交 products.json
         run: |
           git config user.name 'github-actions[bot]'
@@ -35,6 +31,6 @@ jobs:
           if git diff --cached --quiet; then
             echo 'products.json 无变化'
           else
-            git commit -m '更新两店全量商品 products.json'
+            git commit -m '更新两店有货商品 products.json'
             git push
           fi
