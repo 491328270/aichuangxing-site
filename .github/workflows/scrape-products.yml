@@ -26,7 +26,7 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
       - name: 抓两店全量商品生成 products.json
-        run: python scripts/scrape_products.py
+        run: xvfb-run -a python scripts/scrape_products.py
       - name: 提交 products.json
         run: |
           git config user.name 'github-actions[bot]'
