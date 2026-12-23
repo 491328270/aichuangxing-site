@@ -6,7 +6,7 @@ import json, re, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-NAME_KEYS = ['name','title','goods_name','goodsName','product_name','goods_title','product_title']
+NAME_KEYS = ['original_name','name','title','goods_name','goodsName','product_name','goods_title','product_title']
 ID_KEYS = ['goods_key','goods_no','goodsNo','key','no','goods_id','id','goodsId']
 PRICE_KEYS = ['price','sale_price','sell_price','amount','money','goods_price','min_price','lowest_price']
 STOCK_KEYS = ['stock','stock_num','stock_count','inventory','goods_stock','remain_stock','stock_quantity']
@@ -81,7 +81,7 @@ def extract(data, depth=0):
 def fetch_shop(url, payload_fn, referer, shop, item_tpl, max_page=60):
     out, seen = [], set()
     for page in range(1, max_page+1):
-        st, txt = req(url, payload_fn(page), referer=referer)
+        st, txt = req(url, payload_fn(page), referer=referer); st, txt = (st, txt) if st == 200 else req(url.replace('www.',''), payload_fn(page), form=True, referer=referer); st, txt = (st, txt) if st == 200 else req(url, payload_fn(page), form=True, referer=referer)
         print(shop, 'page', page, 'status', st, 'len', len(txt), txt[:120].replace(chr(10),' '))
         if st != 200:
             break
