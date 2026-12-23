@@ -154,7 +154,7 @@ def pricememo():
     bases = [
         'https://ai.pricememo.cn/api/v1/catalog/groups?q=' + urllib.parse.quote('AI创星') + '&limit=100&offset={}',
         'https://ai.pricememo.cn/api/v1/catalog/groups?q=' + urllib.parse.quote('AI创星') + '&page_size=100&page={}',
-        'https://ai.pricememo.cn/api/v1/catalog/groups?search=' + urllib.parse.quote('AI创星') + '&limit=100&offset={}',
+        'https://ai.pricememo.cn/api/v1/catalog/groups?search=' + urllib.parse.quote('AI创星') + '&limit=100&offset={}', 'https://ai.pricememo.cn/api/v1/catalog/groups?q=' + urllib.parse.quote('代理码1122') + '&limit=100&offset={}', 'https://ai.pricememo.cn/api/v1/catalog/groups?q=' + urllib.parse.quote('AI创星【代理码1122】') + '&limit=100&offset={}',
     ]
     for base in bases:
         got = 0
@@ -172,10 +172,10 @@ def pricememo():
                 break
             time.sleep(0.2)
         print('pricememo base got', got, 'total', len(items), flush=True)
-        if got >= 500:
+        if got >= 3000:
             break
     # 2) latest.json -> catalog_url 快照
-    if len(items) < 500:
+    if len(items) < 4000:
         status, text = req('https://ai.pricememo.cn/data/latest.json')
         print('pricememo latest', status, text[:200].replace('\n', ' '), flush=True)
         try:
