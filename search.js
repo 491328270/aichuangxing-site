@@ -4,7 +4,7 @@
   var panel = document.getElementById('qpanel');
   var clear = document.getElementById('qclear');
   var box = document.getElementById('bigsearch');
-  if (!input || !panel) return;
+  if (!input || !panel) return; var _c=input.cloneNode(); input.parentNode.replaceChild(_c,input); input=_c; if(clear){var _cc=clear.cloneNode(true); clear.parentNode.replaceChild(_cc,clear); clear=_cc;} document.querySelectorAll('.bs-hot button').forEach(function(b){var n=b.cloneNode(true); b.parentNode.replaceChild(n,b);});
   var st = document.createElement('style');
   st.textContent =
     '#qpanel{box-sizing:border-box;max-width:calc(100vw - 20px);overflow-x:hidden}' +
