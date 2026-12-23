@@ -601,8 +601,8 @@ document.querySelectorAll('main .card').forEach(function(c){
    ld:shop.indexOf('链动')>-1,href:c.getAttribute('href'),
    text:(name+' '+desc+' '+shop+' '+secName).toLowerCase()});
 });
-var input=document.getElementById('q'),panel=document.getElementById('qpanel'),
-    clear=document.getElementById('qclear'),box=document.getElementById('bigsearch');
+fetch('/products.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){var seen={};items.forEach(function(x){seen[x.name+'|'+x.href]=1});(d.items||[]).forEach(function(a){var name=a[0],href=a[2];if(seen[name+'|'+href])return;seen[name+'|'+href]=1;var shop=a[3]==='链动'?'链动店':'16688店';items.push({name:name,desc:shop+' · 两店全量商品',price:a[1]==null?'进店看价':'¥'+Number(a[1]).toFixed(2),shop:shop,href:href,text:(name+' '+shop).toLowerCase()})});if(input.value.trim())render()}).catch(function(){});var input=document.getElementById('q'),panel=document.getElementById('qpanel'),
+    var input=document.getElementById('q'),panel=document.getElementById('qpanel'),clear=document.getElementById('qclear'),box=document.getElementById('bigsearch');
 function match(q){
  var toks=q.toLowerCase().split(/\s+/).filter(Boolean);
  return items.filter(function(it){
@@ -613,7 +613,7 @@ function match(q){
  });
 }
 function shopBtns(q){
- return '<div class="bs-foot"><p>本页没列全，两店里还有更多同类商品。点下面按钮会复制关键词，进店后粘贴到店内搜索框即可。</p>'+
+ return '<div class="bs-foot"><p>已搜两店全量商品，点结果直达商品页；也可进店继续逛。</p>'+
  '<div class="bs-shopbtns">'+SHOPS.map(function(sh){
   return '<a class="'+sh.cls+'" href="'+sh.url+'" target="_blank" rel="noopener" data-copy="'+esc(q)+'">去'+sh.name+'搜「'+esc(q)+'」→</a>';
  }).join('')+'</div></div>';
@@ -622,7 +622,7 @@ function render(){
  var q=input.value.trim();
  clear.hidden=!q;
  if(!q){panel.hidden=true;input.setAttribute('aria-expanded','false');return}
- var res=match(q),show=res.slice(0,12);
+ var res=match(q),show=res.sort(function(a,b){return (parseFloat(a.price.replace('¥',''))||1e9)-(parseFloat(b.price.replace('¥',''))||1e9)}).slice(0,30);
  var html='';
  if(res.length){
   html+='<div class="bs-head">找到 <b>'+res.length+' 件</b>，点任意一件直接进店下单'+(res.length>show.length?'（先显示前 '+show.length+' 件）':'')+'</div><div class="bs-list">';
