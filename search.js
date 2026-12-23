@@ -1,14 +1,33 @@
-/* 原搜索入口全量：加载 products.json（两店全量静态数据）筛选直达 */
+/* 原搜索入口全量：加载 products.json（两店全量静态数据）筛选直达；手机端标题截断、价格右对齐不重叠 */
 (function () {
   var input = document.getElementById('q');
   var panel = document.getElementById('qpanel');
   var clear = document.getElementById('qclear');
   var box = document.getElementById('bigsearch');
   if (!input || !panel) return;
+  var st = document.createElement('style');
+  st.textContent =
+    '#qpanel{box-sizing:border-box;max-width:calc(100vw - 20px);overflow-x:hidden}' +
+    '#qpanel .bs-item{display:flex!important;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0}' +
+    '#qpanel .bs-main{flex:1 1 auto;min-width:0;overflow:hidden}' +
+    '#qpanel .bs-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#qpanel .bs-desc{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#qpanel .bs-item>.bs-shop{flex:0 0 auto;white-space:nowrap}' +
+    '#qpanel .bs-price{flex:0 0 auto;margin-left:auto;text-align:right;white-space:nowrap}' +
+    '#qpanel .bs-head,#qpanel .bs-foot{box-sizing:border-box;overflow-wrap:anywhere}' +
+    '@media (max-width:640px){#qpanel .bs-item{gap:6px;padding-left:10px;padding-right:10px}' +
+    '#qpanel .bs-desc{display:none}#qpanel .bs-name{font-size:13px}' +
+    '#qpanel .bs-item>.bs-shop{font-size:11px;padding:1px 5px}' +
+    '#qpanel .bs-price{font-size:13px}}';
+  document.head.appendChild(st);
   var items = [], seen = {};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function okHref(h) {
+    return /^https:\/\/(wzyp\.cn\/item\/[A-Za-z0-9_-]+|www\.16688\.com\.cn\/goods\/[A-Za-z0-9_-]+)/.test(String(h || ''));
+  }
   function add(name, desc, price, shop, href, ld) {
-    var k = name + '|' + href;
+    if (!name || !okHref(href)) return;
+    var k = href;
     if (seen[k]) return;
     seen[k] = 1;
     items.push({name: name, desc: desc, price: price, shop: shop, href: href, ld: ld,
@@ -56,30 +75,30 @@
       '<div class="bs-head">找到 <b>' + res.length + '</b> 件（两店全量共 ' + items.length +
       ' 件）· 按价格低→高 · 点结果直达商品页</div>' +
       (show.length ? show.map(function (x) {
-        return '<a class="bs-item" href="' + esc(x.href) + '" target="_blank" rel="noopener">' +
+        return '<a class="bs-item" href="' + esc(x.href) + '" target="_blank" rel="noopener" title="' + esc(x.name) + '">' +
           '<span class="bs-main"><span class="bs-name">' + esc(x.name) + '</span>' +
           '<span class="bs-desc">' + esc(x.desc) + '</span></span>' +
           '<span class="bs-shop ' + (x.ld ? 'ld' : '') + '">' + esc(x.shop) + '</span>' +
           '<span class="bs-price">' + esc(x.price) + '</span></a>';
-      }).join('') : '<div class="bs-empty">没找到「' + esc(input.value.trim()) + '」，换个词试试</div>') +
+      }).join('') : '<div class="bs-empty">没找到，换个词试试，或进店逛逛。</div>') +
       shopBtns(q);
     panel.hidden = false;
   }
   input.addEventListener('input', render);
-  input.addEventListener('focus', render);
+  input.addEventListener('focus', function () { if (input.value.trim()) render(); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
       var first = panel.querySelector('.bs-item');
-      if (first) window.open(first.href, '_blank');
-    }
-    if (e.key === 'Escape') panel.hidden = true;
+      if (first) window.open(first.href, '_blank', 'noopener');
+    } else if (e.key === 'Escape') { panel.hidden = true; }
   });
   if (clear) clear.addEventListener('click', function () {
     input.value = ''; render(); input.focus();
   });
   document.querySelectorAll('.bs-hot button').forEach(function (b) {
     b.addEventListener('click', function () {
-      input.value = b.textContent.trim(); render(); input.focus();
+      input.value = b.getAttribute('data-k') || b.textContent.trim();
+      render(); input.focus();
     });
   });
   document.addEventListener('click', function (e) {
