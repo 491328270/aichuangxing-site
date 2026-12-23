@@ -22,7 +22,7 @@
   document.head.appendChild(st);
   var items = [], seen = {};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function okHref(h) {
+  function okHref(h) { if (/G98166167|G78015626|ygn8o2/.test(String(h||''))) return false;
     return /^https:\/\/(wzyp\.cn\/item\/[A-Za-z0-9_-]+|www\.16688\.com\.cn\/goods\/[A-Za-z0-9_-]+)/.test(String(h || ''));
   }
   function add(name, desc, price, shop, href, ld) {
